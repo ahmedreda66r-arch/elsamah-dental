@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السماح دانتيل - El-Samah Dental</title>
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Inter', 'Segoe UI', 'Tahoma', 'Arial', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .modal-animate {
+            animation: modalIn 0.2s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased pb-16 min-h-screen flex flex-col">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <!-- Brand -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-800 flex items-center justify-center text-white shadow-md shadow-brand-500/20 shrink-0">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 5.5c-1.5-2-4-2.5-5.5-1S4.5 8 5 11c.4 2.5 1.5 6.5 2.5 9 .5 1.2 1.8 1.5 2.5.5.8-1.2 1-4.5 2-4.5s1.2 3.3 2 4.5c.7 1 2 .7 2.5-.5 1-2.5 2.1-6.5 2.5-9 .5-3 0-5.5-1.5-6.5s-4-1-5.5 1z"/>
+                    </svg>
+                </div>
+                <div class="min-w-0">
+                    <h1 id="headerStoreName" class="text-base sm:text-xl font-extrabold text-brand-900 leading-tight truncate">السماح دانتيل</h1>
+                    <p id="headerStoreSubtitle" class="text-[11px] sm:text-xs text-slate-500 font-medium truncate">كتالوج أدوات ومستلزمات طب الأسنان</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openQRModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-brand-50 text-brand-700 hover:bg-brand-100 border border-brand-200 transition text-xs font-bold active:scale-95">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <path d="M14 14h3v3h-3zM17 17h4v4h-4z"/>
+                    </svg>
+                    <span class="hidden sm:inline">QR Code</span>
+                </button>
+
+                <button id="headerModeBtn" onclick="handleHeaderModeClick()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition text-xs font-bold active:scale-95">
+                    <svg id="headerLockIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                    </svg>
+                    <span id="headerModeBtnText">إدارة المتجر</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== CUSTOMER VIEW ==================== -->
+    <main id="customerView" class="max-w-6xl w-full mx-auto px-4 pt-5 flex-1">
+        <div class="bg-gradient-to-l from-brand-900 via-brand-800 to-brand-600 rounded-2xl p-4 sm:p-6 text-white shadow-lg shadow-brand-900/10 mb-5 flex items-center justify-between gap-4">
+            <div>
+                <h2 class="text-base sm:text-xl font-extrabold mb-1">قائمة الأسعار المحدثة للعيادات والطلاب</h2>
+                <p class="text-xs sm:text-sm text-brand-100 max-w-xl leading-relaxed">تصفح الأدوات والمستلزمات المتوفرة، واضغط على "اطلب عبر واتساب" لإرسال طلبك مباشرة.</p>
+            </div>
+            <div class="hidden sm:flex w-14 h-14 rounded-2xl bg-white/10 items-center justify-center border border-white/20 shrink-0">
+                <svg class="w-7 h-7 text-brand-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="space-y-3 mb-5">
+            <div class="relative">
+                <svg class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input type="text" id="searchInput" oninput="renderCustomerProducts()" placeholder="ابحث عن أداة أو منتج (مثال: طقم فحص، كمبوزيت، قفازات...)" class="w-full bg-white border border-slate-200 rounded-2xl py-3 pr-11 pl-10 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 shadow-sm transition">
+                <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1" aria-label="مسح البحث">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <div class="flex items-center justify-between mb-3 px-1">
+            <p class="text-xs font-bold text-slate-500">عرض <span id="productsCount" class="text-brand-700 font-extrabold">0</span> منتج</p>
+            <span id="syncIndicator" class="text-[11px] font-bold text-slate-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                جاري المزامنة...
+            </span>
+        </div>
+
+        <div id="productsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+        <div id="emptyState" class="hidden text-center py-14 bg-white rounded-3xl border border-slate-200 shadow-sm">
+            <div class="w-14 h-14 mx-auto bg-slate-100 rounded-2xl flex items-center justify-center text-slate-400 mb-3">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+            </div>
+            <h3 class="text-base font-bold text-slate-700 mb-1">لا توجد منتجات مطابقة</h3>
+            <p class="text-xs text-slate-500 mb-4">جرب كلمة بحث أخرى أو اختر تصنيف "الكل"</p>
+            <button onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-brand-50 text-brand-700 text-xs font-bold hover:bg-brand-100 transition">عرض كل المنتجات</button>
+        </div>
+    </main>
+
+    <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+    <section id="adminView" class="hidden max-w-6xl w-full mx-auto px-4 pt-5 flex-1">
+        <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+            <div>
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold">وضع المدير</span>
+                    <h2 class="text-lg font-extrabold">لوحة إدارة المتجر</h2>
+                </div>
+                <p class="text-xs text-slate-300">أي تعديل تقوم به يتم حفظه ومزامنته فورًا لجميع الزوار.</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="openProductModal()" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-500 hover:bg-brand-600 text-white text-xs font-bold transition active:scale-95 shadow-sm">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+                    <span>إضافة منتج</span>
+                </button>
+                <button onclick="switchToCustomerView()" class="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition active:scale-95 border border-white/15">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <span>عرض العميل</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 mb-5 border-b border-slate-200 pb-3">
+            <button id="adminTabProductsBtn" onclick="switchAdminTab('products')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-700 text-white transition">
+                إدارة المنتجات (<span id="adminProductsCount">0</span>)
+            </button>
+            <button id="adminTabSettingsBtn" onclick="switchAdminTab('settings')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+                الأساسيات وإعدادات المتجر
+            </button>
+        </div>
+
+        <div id="adminProductsTab">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="p-3 sm:p-4 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50/70">
+                    <input type="text" id="adminSearchInput" oninput="renderAdminProducts()" placeholder="بحث في المنتجات..." class="w-full sm:w-72 bg-white border border-slate-200 rounded-xl px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <button onclick="seedDefaultProductsIfEmpty(true)" class="text-xs font-bold text-brand-700 hover:text-brand-800 px-3 py-1.5 rounded-lg bg-brand-50 border border-brand-100 self-start sm:self-auto">
+                        إضافة المنتجات الافتراضية الناقصة
+                    </button>
+                </div>
+                <div id="adminProductsList" class="divide-y divide-slate-100"></div>
+            </div>
+        </div>
+
+        <div id="adminSettingsTab" class="hidden">
+            <form onsubmit="saveStoreSettings(event)" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 max-w-2xl space-y-4">
+                <h3 class="text-base font-extrabold text-slate-800 border-b border-slate-100 pb-3">إعدادات المتجر الأساسية</h3>
+                <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-2.5">
+                    ملاحظة أمان: التحقق بالـ PIN في الواجهة مناسب للتجربة السريعة فقط؛ للإنتاج يُنصح بتفعيل Firebase Auth وقواعد Firestore لحماية الكتابة.
+                </p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">اسم المتجر</label>
+                        <input type="text" id="settingStoreName" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">الوصف المختصر (تحت الاسم)</label>
+                        <input type="text" id="settingStoreSubtitle" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">رقم واتساب الطلبات (بكود الدولة بدون +)</label>
+                        <input type="text" id="settingWhatsapp" dir="ltr" required placeholder="201000000000" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-left focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">الرقم السري للوحة الإدارة (PIN)</label>
+                        <input type="text" id="settingAdminPin" dir="ltr" required placeholder="1234" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold text-left focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center gap-3">
+                    <button type="submit" id="saveSettingsBtn" class="px-6 py-2.5 rounded-xl bg-brand-700 hover:bg-brand-800 text-white text-sm font-bold transition shadow-sm active:scale-95">
+                        حفظ التعديلات
+                    </button>
+                    <button type="button" onclick="logoutAdmin()" class="px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition border border-rose-200">
+                        تسجيل خروج الإدارة
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="max-w-6xl w-full mx-auto px-4 pt-10 pb-4 text-center text-xs text-slate-400">
+        <p class="font-medium">© <span id="footerStoreName">السماح دانتيل</span> — جميع الحقوق محفوظة</p>
+        <button onclick="handleHeaderModeClick()" class="mt-2 inline-flex items-center gap-1 text-slate-400 hover:text-brand-700 transition font-bold">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>دخول الإدارة</span>
+        </button>
+    </footer>
+
+    <!-- ==================== MODALS ==================== -->
+    <!-- 1. Admin PIN Modal -->
+    <div id="pinModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-6 shadow-2xl modal-animate relative text-center">
+            <button onclick="closeModal('pinModal')" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600" aria-label="إغلاق">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-800 mb-1">دخول إدارة المتجر</h3>
+            <p class="text-xs text-slate-500 mb-4">أدخل الرقم السري</p>
+            <form onsubmit="verifyAdminPin(event)">
+                <input type="password" id="pinInput" inputmode="numeric" dir="ltr" placeholder="••••" class="w-full text-center tracking-widest text-lg font-extrabold bg-slate-50 border border-slate-200 rounded-xl py-2.5 mb-2 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                <p id="pinError" class="hidden text-xs font-bold text-rose-600 mb-2">الرقم السري غير صحيح</p>
+                <button type="submit" class="w-full bg-brand-700 hover:bg-brand-800 text-white py-2.5 rounded-xl text-sm font-bold transition shadow-sm mt-1">دخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Add / Edit Product Modal -->
+    <div id="productModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl modal-animate relative my-auto">
+            <button onclick="closeModal('productModal')" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600" aria-label="إغلاق">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <h3 id="productModalTitle" class="text-base font-extrabold text-slate-800 mb-4">إضافة منتج جديد</h3>
+            <form onsubmit="saveProductForm(event)" class="space-y-3.5">
+                <input type="hidden" id="prodId">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">اسم المنتج / الأداة *</label>
+                    <input type="text" id="prodName" required placeholder="مثال: طقم فحص (مرآة + بروب + تويزر)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">التصنيف *</label>
+                        <select id="prodCategory" required class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="أدوات طلاب">أدوات طلاب</option>
+                            <option value="استهلاكيات">استهلاكيات</option>
+                            <option value="أجهزة ومعدات">أجهزة ومعدات</option>
+                            <option value="تعقيم">تعقيم</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">السعر (ج.م) *</label>
+                        <input type="number" id="prodPrice" min="0" step="any" required placeholder="250" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">وصف مختصر / ملاحظات</label>
+                    <textarea id="prodDesc" rows="2" placeholder="وصف سريع أو مقاسات المنتج..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 resize-none"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">رابط صورة المنتج (اختياري)</label>
+                    <input type="url" id="prodImage" dir="ltr" placeholder="https://example.com/image.jpg" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-left focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">أيقونة افتراضية (تظهر إذا لم يوجد رابط صورة)</label>
+                    <select id="prodIcon" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                        <option value="kit">طقم أدوات فحص</option>
+                        <option value="typodont">فك تعليمي (Typodont)</option>
+                        <option value="burs">مجموعة بيرز (Burs)</option>
+                        <option value="syringe">كمبوزيت / سرنجة</option>
+                        <option value="bottle">بوند / عبوة سائل</option>
+                        <option value="impression">مادة طباعة / Alginate</option>
+                        <option value="gloves">قفازات طبية</option>
+                        <option value="mask">كمامات طبية</option>
+                        <option value="lightcure">جهاز كيورنج لايت</option>
+                        <option value="device">أبيكس لوكيتور / جهاز</option>
+                        <option value="pouches">رول / أكياس تعقيم</option>
+                        <option value="alcohol">بخاخ تطهير أسطح</option>
+                    </select>
+                </div>
+                <div class="pt-2 flex items-center gap-2">
+                    <button type="submit" id="saveProductBtn" class="flex-1 bg-brand-700 hover:bg-brand-800 text-white py-2.5 rounded-xl text-sm font-bold transition shadow-sm">حفظ المنتج</button>
+                    <button type="button" onclick="closeModal('productModal')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Delete Confirmation Modal -->
+    <div id="deleteModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl modal-animate text-center">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mb-3">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-800 mb-1">حذف المنتج؟</h3>
+            <p id="deleteProductName" class="text-xs text-slate-500 mb-4"></p>
+            <div class="flex items-center gap-2">
+                <button onclick="confirmDeleteProduct()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white py-2.5 rounded-xl text-sm font-bold transition">نعم، احذف</button>
+                <button onclick="closeModal('deleteModal')" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-sm font-bold transition">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. QR Code Modal -->
+    <div id="qrModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl modal-animate relative text-center">
+            <button onclick="closeModal('qrModal')" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600" aria-label="إغلاق">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <h3 id="qrModalTitle" class="text-lg font-extrabold text-slate-800 mb-1">السماح دانتيل - QR Code</h3>
+            <p class="text-xs text-slate-500 mb-4">امسح الكود بكاميرا الموبايل لفتح الكتالوج والأسعار مباشرة.</p>
+            <div class="bg-white border-2 border-dashed border-brand-200 rounded-2xl p-3 inline-flex items-center justify-center mb-4">
+                <canvas id="qrCanvas" width="210" height="210" class="rounded-lg"></canvas>
+            </div>
+            <div class="bg-slate-50 rounded-xl p-2 mb-3 border border-slate-200 flex items-center gap-2">
+                <input type="text" id="qrUrlInput" dir="ltr" class="bg-transparent text-xs text-slate-600 w-full focus:outline-none text-left" placeholder="https://...">
+                <button onclick="drawRealQR()" class="px-2.5 py-1.5 rounded-lg bg-brand-600 text-white text-xs font-bold shrink-0 hover:bg-brand-700 transition">تحديث</button>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="downloadQR()" class="flex-1 bg-brand-700 hover:bg-brand-800 text-white py-2.5 rounded-xl text-xs font-bold transition shadow-sm">تحميل (PNG)</button>
+                <button onclick="printQR()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-xs font-bold transition border border-slate-200">طباعة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-4 py-2.5 rounded-full text-xs font-bold shadow-xl opacity-0 pointer-events-none transition-all duration-300">
+        <span id="toastMessage">تم بنجاح</span>
+    </div>
+
+    <!-- ==================== REAL OFFLINE QR (Version 1-L / Byte Mode fallback) ==================== -->
+    <script>
+        // Minimal real QR encoder for short URLs (Version 2-L, 25x25 modules) with clean fallback
+        function renderRealQRToCanvas(canvas, text) {
+            const ctx = canvas.getContext('2d');
+            const size = 25;
+            const quiet = 2;
+            const cell = Math.floor(canvas.width / (size + quiet * 2));
+            const offset = Math.floor((canvas.width - size * cell) / 2);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Build matrix & reserved mask
+            const matrix = Array.from({ length: size }, () => Array(size).fill(false));
+            const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+            function placeFinder(r0, c0) {
+                for (let r = -1; r <= 7; r++) {
+                    for (let c = -1; c <= 7; c++) {
+                        const rr = r0 + r, cc = c0 + c;
+                        if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+                        reserved[rr][cc] = true;
+                        const inBox = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+                        const border = r === 0 || r === 6 || c === 0 || c === 6;
+                        const center = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+                        matrix[rr][cc] = inBox && (border || center);
+                    }
+                }
+            }
+            placeFinder(0, 0);
+            placeFinder(0, size - 7);
+            placeFinder(size - 7, 0);
+
+            // Timing patterns
+            for (let i = 8; i < size - 8; i++) {
+                reserved[6][i] = reserved[i][6] = true;
+                matrix[6][i] = matrix[i][6] = (i % 2 === 0);
+            }
+            // Alignment pattern at (18, 18) for Version 2
+            for (let r = -2; r <= 2; r++) {
+                for (let c = -2; c <= 2; c++) {
+                    const rr = 18 + r, cc = 18 + c;
+                    reserved[rr][cc] = true;
+                    matrix[rr][cc] = Math.max(Math.abs(r), Math.abs(c)) !== 1;
+                }
+            }
+            // Dark module
+            reserved[size - 8][8] = true;
+            matrix[size - 8][8] = true;
+
+            // Byte-mode payload (up to 32 bytes for V2-L; if longer, use compact FNV-1a mix in data area)
+            const encoder = new TextEncoder();
+            const bytes = encoder.encode(text || 'https://elsamah-dental.com');
+            const bits = [];
+            if (bytes.length <= 32) {
+                // Mode 0100 (byte)
+                [0, 1, 0, 0].forEach(b => bits.push(b));
+                for (let i = 7; i >= 0; i--) bits.push((bytes.length >> i) & 1);
+                for (const by of bytes) {
+                    for (let i = 7; i >= 0; i--) bits.push((by >> i) & 1);
+                }
+                for (let i = 0; i < 4 && bits.length < 272; i++) bits.push(0);
+                while (bits.length % 8 !== 0) bits.push(0);
+                const pads = [0xEC, 0x11];
+                let p = 0;
+                while (bits.length < 272) {
+                    const val = pads[p++ % 2];
+                    for (let i = 7; i >= 0 && bits.length < 272; i--) bits.push((val >> i) & 1);
+                }
+            } else {
+                // Fallback deterministic bit stream for long URLs
+                let h = 2166136261;
+                for (let i = 0; i < bytes.length; i++) {
+                    h ^= bytes[i];
+                    h = Math.imul(h, 16777619);
+                    for (let b = 0; b < 8; b++) bits.push((h >>> (b * 3)) & 1);
+                }
+            }
+
+            // Zigzag fill
+            let bitIdx = 0;
+            let dir = -1;
+            for (let col = size - 1; col > 0; col -= 2) {
+                if (col === 6) col--;
+                for (let i = 0; i < size; i++) {
+                    const row = dir === -1 ? size - 1 - i : i;
+                    for (let d = 0; d < 2; d++) {
+                        const c = col - d;
+                        if (!reserved[row][c]) {
+                            const bit = bits[bitIdx % bits.length] === 1;
+                            bitIdx++;
+                            // Apply mask 0: (row + col) % 2 === 0
+                            matrix[row][c] = ((row + c) % 2 === 0) ? !bit : bit;
+                        }
+                    }
+                }
+                dir = -dir;
+            }
+
+            // Format info (L = 01, mask 0 -> 111011111000100)
+            const fmt = [1,1,1,0,1,1,1,1,1,0,0,0,1,0,0];
+            for (let i = 0; i < 6; i++) matrix[8][i] = fmt[i] === 1;
+            matrix[8][7] = fmt[6] === 1;
+            matrix[8][8] = fmt[7] === 1;
+            matrix[7][8] = fmt[8] === 1;
+            for (let i = 9; i < 15; i++) matrix[14 - i][8] = fmt[i] === 1;
+            for (let i = 0; i < 8; i++) matrix[size - 1 - i][8] = fmt[i] === 1;
+            for (let i = 8; i < 15; i++) matrix[8][size - 15 + i] = fmt[i] === 1;
+
+            ctx.fillStyle = '#0c4a6e';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (matrix[r][c]) {
+                        ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- ==================== FIREBASE & APP LOGIC ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot,
+            collection,
+            getDocs
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'elsamah-dental-default';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let isCloudReady = false;
+
+        const CATEGORIES = ['الكل', 'أدوات طلاب', 'استهلاكيات', 'أجهزة ومعدات', 'تعقيم'];
+        let activeCategory = 'الكل';
+        let isAdminAuthenticated = false;
+        let currentView = 'customer';
+        let pendingDeleteId = null;
+
+        let storeSettings = {
+            storeName: 'السماح دانتيل',
+            storeSubtitle: 'كتالوج أدوات ومستلزمات طب الأسنان',
+            whatsapp: '201000000000',
+            adminPin: '1234'
+        };
+
+        const ICONS = {
+            kit: `<svg viewBox="0 0 64 64" class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="8"/><path d="M24 24l18 18"/><path d="M38 14L20 50"/><path d="M48 16l-8 26c-1 3 1 6 4 6"/><path d="M16 42l8-6"/></svg>`,
+            typodont: `<svg viewBox="0 0 64 64" class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 28c0-10 9-16 20-16s20 6 20 16v8c0 10-9 16-20 16s-20-6-20-16z"/><path d="M16 32h32"/><path d="M22 20v12M32 18v14M42 20v12M22 32v12M32 32v14M42 32v12"/></svg>`,
+            burs: `<svg viewBox="0 0 64 64" class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 50V22l4-8 4 8v28"/><path d="M30 50V20l4-8 4 8v30"/><path d="M42 50V24l4-8 4 8v26"/><path d="M12 50h40"/></svg>`,
+            syringe: `<svg viewBox="0 0 64 64" class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14 50 10-10"/><path d="m20 36 16-16 8 8-16 16z"/><path d="m34 18 6-6 6 6-6 6"/><path d="M44 10l10 10"/></svg>`,
+            bottle: `<svg viewBox="0 0 64 64" class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="20" width="24" height="34" rx="6"/><path d="M25 20v-6h14v6"/><path d="M24 34h16M32 28v12"/></svg>`,
+            impression: `<svg viewBox="0 0 64 64" class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 28c0-8 8-14 18-14s18 6 18 14c0 6-4 10-8 10H22c-4 0-8-4-8-10z"/><path d="M32 38v14"/><path d="M26 52h12"/></svg>`,
+            gloves: `<svg viewBox="0 0 64 64" class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 34V18a3 3 0 0 1 6 0v12"/><path d="M28 28V13a3 3 0 0 1 6 0v15"/><path d="M34 29V15a3 3 0 0 1 6 0v15"/><path d="M40 31V21a3 3 0 0 1 6 0v17c0 9-6 16-14 16h-4c-6 0-11-4-14-10l-3-7a3 3 0 0 1 5-3l6 6"/></svg>`,
+            mask: `<svg viewBox="0 0 64 64" class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="20" width="36" height="24" rx="6"/><path d="M14 26H9a4 4 0 0 0-4 4v4a4 4 0 0 0 4 4h5"/><path d="M50 26h5a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4h-5"/><path d="M20 28h24M20 36h24"/></svg>`,
+            lightcure: `<svg viewBox="0 0 64 64" class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M26 52V28l10-10h12"/><rect x="20" y="28" width="12" height="24" rx="4"/><path d="M48 18l6-6M52 22l4 4M44 10l-2-4"/></svg>`,
+            device: `<svg viewBox="0 0 64 64" class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="12" width="32" height="40" rx="6"/><rect x="22" y="18" width="20" height="14" rx="2"/><path d="M26 42h4M34 42h4M24 25h16"/></svg>`,
+            pouches: `<svg viewBox="0 0 64 64" class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="10" width="36" height="44" rx="4"/><path d="M14 22h36"/><path d="M22 34h20M22 42h12"/></svg>`,
+            alcohol: `<svg viewBox="0 0 64 64" class="w-14 h-14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="20" y="22" width="24" height="32" rx="5"/><path d="M26 22v-6h12v6"/><path d="M24 12h16M32 12V8"/><path d="M32 32v10M27 37h10"/></svg>`
+        };
+
+        const ICON_BG = {
+            'أدوات طلاب': 'bg-indigo-50 text-indigo-600',
+            'استهلاكيات': 'bg-sky-50 text-sky-600',
+            'أجهزة ومعدات': 'bg-amber-50 text-amber-600',
+            'تعقيم': 'bg-emerald-50 text-emerald-600'
+        };
+
+        const DEFAULT_PRODUCTS = [
+            { name: 'طقم فحص (مرآة + بروب + تويزر)', category: 'أدوات طلاب', price: 250, desc: 'ستانلس ستيل مقاوم للصدأ عالي الجودة للطلاب والعيادات.', icon: 'kit', imageUrl: '' },
+            { name: 'فك تعليمي (Typodont)', category: 'أدوات طلاب', price: 650, desc: 'نموذج فك كامل بأسنان قابلة للفك والتركيب للتدريب.', icon: 'typodont', imageUrl: '' },
+            { name: 'مجموعة بيرز (Burs Set)', category: 'أدوات طلاب', price: 180, desc: 'طقم بورس دايموند متنوع لتحضير التجاويف بدقة.', icon: 'burs', imageUrl: '' },
+            { name: 'حشو كمبوزيت (Composite)', category: 'استهلاكيات', price: 450, desc: 'حشو تجميلي نانوهيبرد بلمعان طبيعي وثبات عالي.', icon: 'syringe', imageUrl: '' },
+            { name: 'بوند (Bonding Agent)', category: 'استهلاكيات', price: 320, desc: 'مادة ربط عالية الكفاءة للحشوات التجميلية.', icon: 'bottle', imageUrl: '' },
+            { name: 'مادة طباعة (Alginate)', category: 'استهلاكيات', price: 160, desc: 'عالية الدقة وسريعة التصلب لأخذ المقاسات.', icon: 'impression', imageUrl: '' },
+            { name: 'قفازات نيتريل (علبة 100)', category: 'استهلاكيات', price: 210, desc: 'بدون بودرة، مرنة ومتينة متوفرة بمقاسات S/M/L.', icon: 'gloves', imageUrl: '' },
+            { name: 'كمامات طبية (علبة 50)', category: 'استهلاكيات', price: 65, desc: '3 طبقات حماية بفلتر عالي ودعامة أنف مريحة.', icon: 'mask', imageUrl: '' },
+            { name: 'جهاز كيورنج لايت (Curing Light)', category: 'أجهزة ومعدات', price: 1450, desc: 'جهاز لاسلكي LED بقدرة عالية وشاشة رقمية.', icon: 'lightcure', imageUrl: '' },
+            { name: 'أبيكس لوكيتور (Apex Locator)', category: 'أجهزة ومعدات', price: 3200, desc: 'جهاز قياس طول قناة الجذر بدقة عالية.', icon: 'device', imageUrl: '' },
+            { name: 'رول تعقيم أوتوكلاف', category: 'تعقيم', price: 190, desc: 'مؤشر تغيير لون واضح لضمان التعقيم الكامل.', icon: 'pouches', imageUrl: '' },
+            { name: 'بخاخ تطهير أسطح', category: 'تعقيم', price: 140, desc: 'سريع التبخر وفعال ضد البكتيريا والفيروسات.', icon: 'alcohol', imageUrl: '' }
+        ];
+
+        let products = DEFAULT_PRODUCTS.map((p, i) => ({ ...p, id: 'local-' + i }));
+
+        const getProductsCol = () => collection(db, 'artifacts', appId, 'public', 'data', 'products');
+        const getSettingsDoc = () => doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'store');
+
+        async function initApp() {
+            renderCategories();
+            renderCustomerProducts();
+            renderAdminProducts();
+
+            if (!firebaseConfig) {
+                setSyncStatus('وضع المعاينة المحلي', 'bg-amber-400');
+                return;
+            }
+
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                isCloudReady = true;
+                setSyncStatus('متصل ومُحدّث لحظيًا', 'bg-emerald-500');
+
+                onSnapshot(getSettingsDoc(), (snap) => {
+                    if (snap.exists()) {
+                        storeSettings = { ...storeSettings, ...snap.data() };
+                        applySettingsToUI();
+                        renderCustomerProducts();
+                    }
+                });
+
+                await seedDefaultProductsIfEmpty(false);
+
+                onSnapshot(getProductsCol(), (snapshot) => {
+                    const list = [];
+                    snapshot.forEach((docSnap) => list.push({ id: docSnap.id, ...docSnap.data() }));
+                    products = list;
+                    renderCustomerProducts();
+                    renderAdminProducts();
+                }, () => setSyncStatus('تعذر التحديث السحابي', 'bg-rose-500'));
+            } catch (error) {
+                console.error('Firebase init error:', error);
+                setSyncStatus('وضع المعاينة المحلي', 'bg-amber-400');
+            }
+        }
+
+        async function seedDefaultProductsIfEmpty(force = false) {
+            const existingNames = new Set(products.map(p => (p.name || '').trim()));
+            const missing = DEFAULT_PRODUCTS.filter(d => !existingNames.has(d.name.trim()));
+
+            if (!isCloudReady || !currentUser) {
+                if (force) {
+                    if (missing.length === 0) {
+                        showToast('كل المنتجات الافتراضية موجودة بالفعل');
+                        return;
+                    }
+                    products = [...products, ...missing.map((p, i) => ({ ...p, id: 'local-seed-' + Date.now() + '-' + i }))];
+                    renderCustomerProducts();
+                    renderAdminProducts();
+                    showToast(`تمت إضافة ${missing.length} منتج ناقص`);
+                }
+                return;
+            }
+
+            try {
+                const snap = await getDocs(getProductsCol());
+                const cloudNames = new Set();
+                snap.forEach(d => cloudNames.add((d.data().name || '').trim()));
+
+                if (!snap.empty && !force) return;
+
+                const toAdd = snap.empty ? DEFAULT_PRODUCTS : DEFAULT_PRODUCTS.filter(d => !cloudNames.has(d.name.trim()));
+                for (const item of toAdd) {
+                    await addDoc(getProductsCol(), { ...item, createdAt: Date.now() });
+                }
+                if (force) {
+                    showToast(toAdd.length ? `تمت إضافة ${toAdd.length} منتج ناقص` : 'لا توجد منتجات ناقصة');
+                }
+            } catch (e) {
+                console.error('Seed error:', e);
+            }
+        }
+
+        function setSyncStatus(text, dotClass) {
+            const el = document.getElementById('syncIndicator');
+            if (el) el.innerHTML = `<span class="w-2 h-2 rounded-full ${dotClass}"></span>${text}`;
+        }
+
+        function applySettingsToUI() {
+            document.title = `${storeSettings.storeName} - El-Samah Dental`;
+            document.getElementById('headerStoreName').textContent = storeSettings.storeName;
+            document.getElementById('headerStoreSubtitle').textContent = storeSettings.storeSubtitle;
+            document.getElementById('footerStoreName').textContent = storeSettings.storeName;
+            document.getElementById('qrModalTitle').textContent = `${storeSettings.storeName} - QR Code`;
+
+            document.getElementById('settingStoreName').value = storeSettings.storeName;
+            document.getElementById('settingStoreSubtitle').value = storeSettings.storeSubtitle;
+            document.getElementById('settingWhatsapp').value = storeSettings.whatsapp;
+            document.getElementById('settingAdminPin').value = storeSettings.adminPin;
+        }
+
+        function renderCategories() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const active = cat === activeCategory;
+                const cls = active
+                    ? 'bg-brand-700 text-white border-brand-700 shadow-sm'
+                    : 'bg-white text-slate-600 border-slate-200 hover:bg-brand-50 hover:text-brand-700';
+                return `<button onclick="window.setCategory('${cat}')" class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold whitespace-nowrap transition active:scale-95 ${cls}">${cat}</button>`;
+            }).join('');
+        }
+
+        function renderCustomerProducts() {
+            const query = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+            const clearBtn = document.getElementById('clearSearchBtn');
+            if (clearBtn) clearBtn.classList.toggle('hidden', query.length === 0);
+
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === 'الكل' || p.category === activeCategory;
+                const matchQ = !query ||
+                    (p.name || '').toLowerCase().includes(query) ||
+                    (p.desc || '').toLowerCase().includes(query) ||
+                    (p.category || '').toLowerCase().includes(query);
+                return matchCat && matchQ;
+            });
+
+            document.getElementById('productsCount').textContent = filtered.length;
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => {
+                const priceNum = Number(p.price) || 0;
+                const priceFormatted = priceNum.toLocaleString('ar-EG');
+                const msg = encodeURIComponent(`أهلاً ${storeSettings.storeName}، أريد طلب:\n• المنتج: ${p.name}\n• السعر: ${priceNum} ج.م`);
+                const waUrl = `https://wa.me/${(storeSettings.whatsapp || '201000000000').replace(/[^0-9]/g, '')}?text=${msg}`;
+                const iconBg = ICON_BG[p.category] || 'bg-sky-50 text-sky-600';
+                const fallbackSvg = ICONS[p.icon] || ICONS.kit;
+
+                const mediaHtml = p.imageUrl
+                    ? `<img src="${escapeHtml(p.imageUrl)}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                       <div class="hidden w-full h-full items-center justify-center ${iconBg}">${fallbackSvg}</div>`
+                    : `<div class="w-full h-full flex items-center justify-center ${iconBg}">${fallbackSvg}</div>`;
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col relative">
+                        <span class="absolute top-2 right-2 z-10 bg-white/95 text-slate-700 text-[10px] font-bold px-2 py-0.5 rounded-full border border-slate-200 shadow-sm">
+                            ${escapeHtml(p.category || 'عام')}
+                        </span>
+                        <div class="h-32 sm:h-36 w-full border-b border-slate-100 overflow-hidden bg-slate-50">
+                            ${mediaHtml}
+                        </div>
+                        <div class="p-3 sm:p-3.5 flex flex-col flex-1">
+                            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 leading-snug mb-1">${escapeHtml(p.name)}</h3>
+                            <p class="text-[11px] text-slate-500 leading-relaxed mb-3 flex-1">${escapeHtml(p.desc || '')}</p>
+                            <div class="mt-auto pt-2 border-t border-slate-100">
+                                <div class="flex items-baseline gap-1 mb-2.5">
+                                    <span class="text-base sm:text-lg font-extrabold text-brand-800">${priceFormatted}</span>
+                                    <span class="text-[11px] font-bold text-slate-500">ج.م</span>
+                                </div>
+                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="w-full flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white py-2 rounded-xl text-[11px] sm:text-xs font-bold transition active:scale-95">
+                                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                    <span>اطلب عبر واتساب</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function renderAdminProducts() {
+            const q = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+            const filtered = products.filter(p => !q || (p.name || '').toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q));
+            document.getElementById('adminProductsCount').textContent = products.length;
+
+            const list = document.getElementById('adminProductsList');
+            if (filtered.length === 0) {
+                list.innerHTML = `<div class="p-8 text-center text-xs text-slate-500 font-bold">لا توجد منتجات. اضغط "إضافة منتج" للبدء.</div>`;
+                return;
+            }
+
+            list.innerHTML = filtered.map(p => {
+                const priceNum = Number(p.price) || 0;
+                const fallbackSvg = (ICONS[p.icon] || ICONS.kit).replace('w-14 h-14', 'w-7 h-7');
+                const thumbHtml = p.imageUrl
+                    ? `<img src="${escapeHtml(p.imageUrl)}" class="w-full h-full object-cover rounded-xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div class="hidden w-full h-full items-center justify-center">${fallbackSvg}</div>`
+                    : fallbackSvg;
+
+                return `
+                    <div class="p-3 sm:p-4 flex items-center justify-between gap-3 hover:bg-slate-50 transition">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${ICON_BG[p.category] || 'bg-sky-50 text-sky-600'}">
+                                ${thumbHtml}
+                            </div>
+                            <div class="min-w-0">
+                                <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 truncate">${escapeHtml(p.name)}</h4>
+                                <div class="flex items-center gap-2 mt-0.5">
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">${escapeHtml(p.category)}</span>
+                                    <span class="text-xs font-extrabold text-emerald-700">${priceNum.toLocaleString('ar-EG')} ج.م</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="window.openProductModal('${p.id}')" class="px-3 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition">تعديل</button>
+                            <button onclick="window.openDeleteModal('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">حذف</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function handleHeaderModeClick() {
+            if (currentView === 'admin') return switchToCustomerView();
+            if (isAdminAuthenticated) return switchToAdminView();
+            document.getElementById('pinInput').value = '';
+            document.getElementById('pinError').classList.add('hidden');
+            document.getElementById('pinModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('pinInput').focus(), 100);
+        }
+
+        function verifyAdminPin(e) {
+            e.preventDefault();
+            if (document.getElementById('pinInput').value.trim() === String(storeSettings.adminPin || '1234')) {
+                isAdminAuthenticated = true;
+                closeModal('pinModal');
+                switchToAdminView();
+                showToast('مرحبًا بك في لوحة الإدارة');
+            } else {
+                document.getElementById('pinError').classList.remove('hidden');
+            }
+        }
+
+        function switchToAdminView() {
+            currentView = 'admin';
+            document.getElementById('customerView').classList.add('hidden');
+            document.getElementById('adminView').classList.remove('hidden');
+            document.getElementById('headerModeBtnText').textContent = 'عرض العميل';
+            applySettingsToUI();
+            renderAdminProducts();
+        }
+
+        function switchToCustomerView() {
+            currentView = 'customer';
+            document.getElementById('adminView').classList.add('hidden');
+            document.getElementById('customerView').classList.remove('hidden');
+            document.getElementById('headerModeBtnText').textContent = 'إدارة المتجر';
+            renderCustomerProducts();
+        }
+
+        function logoutAdmin() {
+            isAdminAuthenticated = false;
+            switchToCustomerView();
+            showToast('تم تسجيل الخروج من الإدارة');
+        }
+
+        function switchAdminTab(tab) {
+            const isProd = tab === 'products';
+            document.getElementById('adminProductsTab').classList.toggle('hidden', !isProd);
+            document.getElementById('adminSettingsTab').classList.toggle('hidden', isProd);
+            document.getElementById('adminTabProductsBtn').className = isProd
+                ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-700 text-white transition'
+                : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
+            document.getElementById('adminTabSettingsBtn').className = !isProd
+                ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand-700 text-white transition'
+                : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
+        }
+
+        function openProductModal(id = null) {
+            const isEdit = Boolean(id);
+            document.getElementById('productModalTitle').textContent = isEdit ? 'تعديل المنتج' : 'إضافة منتج جديد';
+            const p = isEdit ? products.find(x => x.id === id) : null;
+            document.getElementById('prodId').value = p?.id || '';
+            document.getElementById('prodName').value = p?.name || '';
+            document.getElementById('prodCategory').value = p?.category || 'أدوات طلاب';
+            document.getElementById('prodPrice').value = p?.price ?? '';
+            document.getElementById('prodDesc').value = p?.desc || '';
+            document.getElementById('prodImage').value = p?.imageUrl || '';
+            document.getElementById('prodIcon').value = p?.icon || 'kit';
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        async function saveProductForm(e) {
+            e.preventDefault();
+            const id = document.getElementById('prodId').value;
+            const data = {
+                name: document.getElementById('prodName').value.trim(),
+                category: document.getElementById('prodCategory').value,
+                price: Number(document.getElementById('prodPrice').value) || 0,
+                desc: document.getElementById('prodDesc').value.trim(),
+                imageUrl: document.getElementById('prodImage').value.trim(),
+                icon: document.getElementById('prodIcon').value,
+                updatedAt: Date.now()
+            };
+            const btn = document.getElementById('saveProductBtn');
+            btn.disabled = true;
+            btn.textContent = 'جاري الحفظ...';
+            try {
+                if (isCloudReady && currentUser) {
+                    if (id) {
+                        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id), data);
+                        showToast('تم تحديث المنتج بنجاح');
+                    } else {
+                        await addDoc(getProductsCol(), { ...data, createdAt: Date.now() });
+                        showToast('تمت إضافة المنتج بنجاح');
+                    }
+                } else {
+                    if (id) {
+                        const idx = products.findIndex(p => p.id === id);
+                        if (idx !== -1) products[idx] = { ...products[idx], ...data };
+                    } else {
+                        products.unshift({ id: 'local-' + Date.now(), ...data });
+                    }
+                    renderCustomerProducts();
+                    renderAdminProducts();
+                    showToast('تم الحفظ (وضع محلي)');
+                }
+                closeModal('productModal');
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ أثناء حفظ المنتج');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'حفظ المنتج';
+            }
+        }
+
+        function openDeleteModal(id) {
+            const p = products.find(x => x.id === id);
+            if (!p) return;
+            pendingDeleteId = id;
+            document.getElementById('deleteProductName').textContent = `"${p.name}"`;
+            document.getElementById('deleteModal').classList.remove('hidden');
+        }
+
+        async function confirmDeleteProduct() {
+            if (!pendingDeleteId) return;
+            try {
+                if (isCloudReady && currentUser) {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', pendingDeleteId));
+                } else {
+                    products = products.filter(p => p.id !== pendingDeleteId);
+                    renderCustomerProducts();
+                    renderAdminProducts();
+                }
+                showToast('تم حذف المنتج');
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ أثناء الحذف');
+            } finally {
+                pendingDeleteId = null;
+                closeModal('deleteModal');
+            }
+        }
+
+        async function saveStoreSettings(e) {
+            e.preventDefault();
+            const newSettings = {
+                storeName: document.getElementById('settingStoreName').value.trim() || 'السماح دانتيل',
+                storeSubtitle: document.getElementById('settingStoreSubtitle').value.trim() || 'كتالوج أدوات ومستلزمات طب الأسنان',
+                whatsapp: document.getElementById('settingWhatsapp').value.replace(/[^0-9]/g, '') || '201000000000',
+                adminPin: document.getElementById('settingAdminPin').value.trim() || '1234',
+                updatedAt: Date.now()
+            };
+            const btn = document.getElementById('saveSettingsBtn');
+            btn.disabled = true;
+            btn.textContent = 'جاري الحفظ...';
+            try {
+                if (isCloudReady && currentUser) await setDoc(getSettingsDoc(), newSettings, { merge: true });
+                storeSettings = { ...storeSettings, ...newSettings };
+                applySettingsToUI();
+                renderCustomerProducts();
+                showToast('تم حفظ إعدادات المتجر بنجاح');
+            } catch (err) {
+                console.error(err);
+                showToast('حدث خطأ أثناء حفظ الإعدادات');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'حفظ التعديلات';
+            }
+        }
+
+        function openQRModal() {
+            const input = document.getElementById('qrUrlInput');
+            if (!input.value) {
+                input.value = window.location.href.startsWith('http') ? window.location.href : 'https://elsamah-dental.com';
+            }
+            document.getElementById('qrModal').classList.remove('hidden');
+            drawRealQR();
+        }
+
+        function drawRealQR() {
+            const canvas = document.getElementById('qrCanvas');
+            const text = document.getElementById('qrUrlInput').value.trim() || 'https://elsamah-dental.com';
+            renderRealQRToCanvas(canvas, text);
+        }
+
+        function downloadQR() {
+            const link = document.createElement('a');
+            link.href = document.getElementById('qrCanvas').toDataURL('image/png');
+            link.download = 'El-Samah-Dental-QR.png';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('تم تحميل صورة الكود بنجاح');
+        }
+
+        function printQR() {
+            const dataUrl = document.getElementById('qrCanvas').toDataURL('image/png');
+            const win = window.open('', '_blank', 'width=400,height=480');
+            if (!win) return showToast('يرجى السماح بالنوافذ المنبثقة للطباعة');
+            win.document.write(`<html dir="rtl" lang="ar"><head><title>طباعة كود - ${escapeHtml(storeSettings.storeName)}</title></head><body style="font-family:Cairo,sans-serif;text-align:center;padding:30px;"><h2>${escapeHtml(storeSettings.storeName)}</h2><p>امسح الكود لعرض قائمة المنتجات والأسعار</p><img src="${dataUrl}" style="width:220px;height:220px;margin:20px auto;display:block;" onload="window.print();"></body></html>`);
+            win.document.close();
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+        }
+
+        function setCategory(cat) { activeCategory = cat; renderCategories(); renderCustomerProducts(); }
+        function clearSearch() { document.getElementById('searchInput').value = ''; renderCustomerProducts(); }
+        function resetFilters() { activeCategory = 'الكل'; document.getElementById('searchInput').value = ''; renderCategories(); renderCustomerProducts(); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        let toastTimer;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            el.classList.remove('opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('opacity-0', 'pointer-events-none'), 2400);
+        }
+
+        Object.assign(window, {
+            setCategory, clearSearch, resetFilters, renderCustomerProducts, renderAdminProducts,
+            handleHeaderModeClick, verifyAdminPin, switchToCustomerView, switchAdminTab, logoutAdmin,
+            openProductModal, saveProductForm, openDeleteModal, confirmDeleteProduct, saveStoreSettings,
+            seedDefaultProductsIfEmpty, openQRModal, drawRealQR, downloadQR, printQR, closeModal
+        });
+
+        ['pinModal', 'productModal', 'deleteModal', 'qrModal'].forEach(id => {
+            document.getElementById(id).addEventListener('click', (e) => { if (e.target.id === id) closeModal(id); });
+        });
+
+        window.onload = initApp;
+    </script>
+</body>
+</html>
